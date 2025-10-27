@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tu Voz Dinamarca - Encuestas</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="centered">
+        <div class="container bienvenida" id="landing">
+            <img src="escudo.png" alt="Escudo Dinamarca" class="logo-img">
+            <h1>Tu Voz Dinamarca</h1>
+            <h2>¡Bienvenido(a) a la plataforma de encuestas de la Institución Educativa Dinamarca!</h2>
+            <p>Tu opinión es muy importante para ayudarnos a mejorar. Por favor, responde las encuestas con sinceridad.</p>
+            <button id="startBtn">Ingresar</button>
+        </div>
+        <div class="container encuestas-bg" id="encuestas" style="display:none;">
+            <!-- Aquí se generan las encuestas dinámicamente por app.js -->
+            <button class="btn" onclick="mostrarRespuestasGuardadas()">Ver mis respuestas guardadas</button>
+            <div id="respuestas-guardadas"></div>
+        </div>
+    </div>
+    <div id="link-container"></div>
+    <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,208 @@
+.centered {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+}
+body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: linear-gradient(135deg, #e8f0fe 0%, #c2e9fb 100%);
+}
+.container {
+    max-width: 900px;
+    width: 100%;
+    background: rgba(255,255,255,0.95);
+    border-radius: 32px;
+    box-shadow: 0 8px 36px #66aaff55;
+    padding: 38px 30px 34px 30px;
+    text-align: center;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+.container.bienvenida::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: url('escudo.png') no-repeat center top;
+    background-size: 180px auto;
+    opacity: 0.11;
+    z-index: 0;
+    pointer-events: none;
+}
+.container.bienvenida > * {
+    position: relative;
+    z-index: 1;
+}
+.container.encuestas-bg::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: url('escudo.png') no-repeat center center;
+    background-size: 88% 88%;
+    opacity: 0.22;
+    z-index: 0;
+    pointer-events: none;
+}
+.container.encuestas-bg > * {
+    position: relative;
+    z-index: 1;
+}
+.logo-img {
+    width: 100px;
+    margin-bottom: 16px;
+    margin-top: 5px;
+    filter: drop-shadow(0 0 8px #1976d2cc);
+}
+h1 {
+    color: #111;
+    font-size: 2.3em;
+    font-weight: bold;
+    margin-bottom: 10px;
+    letter-spacing: 1px;
+    text-shadow: 0 0 2px #fff, 0 0 3px #fff;
+}
+.form-title {
+    color: #111;
+    font-size: 1.6em;
+    font-weight: bold;
+    margin-bottom: 22px;
+    margin-top: 0;
+    text-shadow: 0 0 2px #fff, 0 0 3px #fff;
+}
+h2 {
+    color: #444;
+    margin-top: 0;
+    font-size: 1.25em;
+    margin-bottom: 18px;
+}
+p {
+    color: #333;
+    margin-bottom: 24px;
+    font-size: 1em;
+}
+button, .btn {
+    background: linear-gradient(90deg, #7ec9fa 50%, #1976d2 100%);
+    color: #fff;
+    border: none;
+    border-radius: 14px;
+    padding: 13px 32px;
+    font-size: 1.1em;
+    cursor: pointer;
+    transition: background 0.2s, box-shadow 0.2s, transform 0.12s;
+    margin: 12px 0;
+    box-shadow: 0 2px 8px #b5d5ff77;
+    font-weight: 500;
+}
+button:hover, .btn:hover {
+    background: linear-gradient(90deg, #1976d2 60%, #7ec9fa 100%);
+    transform: translateY(-2px) scale(1.04);
+}
+.encuesta-list {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 22px;
+    margin-bottom: 26px;
+    padding-bottom: 8px;
+    justify-content: center;
+}
+.encuesta-item {
+    background: #f5fbff;
+    border: 2.5px solid #7ec9fa;
+    border-radius: 18px;
+    padding: 28px 18px;
+    text-align: center;
+    cursor: pointer;
+    font-weight: 600;
+    color: #222;
+    box-shadow: 0 4px 20px #b5d5ff50;
+    font-size: 1.13em;
+    min-height: 80px;
+    letter-spacing: 0.5px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.18s, border 0.18s, transform 0.13s, color 0.18s;
+}
+.encuesta-item:hover {
+    background: #e2f1fb;
+    border-color: #1976d2;
+    color: #1976d2;
+    transform: translateY(-4px) scale(1.04);
+}
+.form-group label {
+    display: block;
+    color: #151515;
+    font-size: 1.14em;
+    margin-bottom: 7px;
+    font-weight: 600;
+}
+.radio-group label {
+    color: #222;
+    font-size: 1em;
+    margin-right: 20px;
+    font-weight: 400;
+}
+.form-group input[type="text"] {
+    background: #eaf6ff;
+    color: #222;
+    border: 1.5px solid #7ec9fa;
+    border-radius: 7px;
+    padding: 8px 12px;
+    font-size: 1em;
+    margin-bottom: 12px;
+    margin-top: 4px;
+    width: 70%;
+    box-shadow: 0 1px 6px #b5d5ff80;
+}
+#link-container {
+    width: 100vw;
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+    position: fixed;
+    bottom: 20px;
+    left: 0;
+    z-index: 100;
+}
+.copy-link {
+    background: #eaf6ff;
+    border: 1.2px solid #7ec9fa;
+    border-radius: 8px;
+    padding: 12px;
+    color: #1976d2;
+    font-size: 0.97em;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    box-shadow: 0 2px 8px #b5d5ff77;
+}
+@media (max-width: 900px) {
+    .container {
+        max-width: 99vw;
+        padding: 16px 3vw 18px 3vw;
+    }
+    .encuesta-list {
+        grid-template-columns: 1fr;
+    }
+    .encuesta-item {
+        font-size: 1em;
+        padding: 15px 7px;
+    }
+    #link-container {
+        position: static;
+        width: 100vw;
+        margin-top: 24px;
+    }
+    .centered {
+        min-height: unset;
+        height: unset;
+    }
+}
